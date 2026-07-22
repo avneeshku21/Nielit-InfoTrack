@@ -103,7 +103,7 @@ Enrollment options and deadlines
 - **AllCoding Contest**: AllCoding Contest is a competitive coding platform where participants solve algorithmic and logical problems within a given time frame.
 -  https://contest-hive.vercel.app/
 ## 📂 Directory Structure
-git clone https://github.com/avneeshku021/Nielit-InfoTrack.git
+git clone https://github.com/avneeshku21/Nielit-InfoTrack.git
 cd your-repo-name
 
 🔒 Authentication
