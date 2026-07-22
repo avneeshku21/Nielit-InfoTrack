@@ -107,5 +107,6 @@ git clone https://github.com/avneeshku021/Nielit-InfoTrack.git
 cd your-repo-name
 
 🔒 Authentication
-Admin: Access to all CRUD operations and management tools.
+Admin: Access to all CRUD operations and the management tools.
 Student: Restricted access to only course-related information.
+
