@@ -1,16 +1,16 @@
-﻿// src/pages/AllContests.jsx
+// src/pages/AllContests.jsx
 import React, { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   PLATFORM CONFIG â€” logo, colors, description, icon
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
+   PLATFORM CONFIG �?? logo, colors, description, icon
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const PLATFORM_CONFIG = {
   Codeforces: {
     color: "#e8534a",
     bg: "rgba(232,83,74,0.1)",
     border: "rgba(232,83,74,0.25)",
-    icon: "âš”ï¸",
+    icon: "�??️",
     logo: "https://codeforces.org/s/0/images/codeforces-sponsored-by-ton.png",
     fallbackLogo: "CF",
     desc: "Competitive programming platform with diverse problem sets and global rankings.",
@@ -20,7 +20,7 @@ const PLATFORM_CONFIG = {
     color: "#f5a623",
     bg: "rgba(245,166,35,0.1)",
     border: "rgba(245,166,35,0.25)",
-    icon: "ðŸ´",
+    icon: "�?��",
     logo: "https://cdn.codechef.com/images/cc-logo.svg",
     fallbackLogo: "CC",
     desc: "Monthly coding contests with beginner to expert difficulty levels.",
@@ -30,7 +30,7 @@ const PLATFORM_CONFIG = {
     color: "#4a9eff",
     bg: "rgba(74,158,255,0.1)",
     border: "rgba(74,158,255,0.25)",
-    icon: "ðŸŽ¯",
+    icon: "�??�",
     logo: null,
     fallbackLogo: "AC",
     desc: "High-quality algorithmic contests from Japan, renowned for mathematical depth.",
@@ -40,7 +40,7 @@ const PLATFORM_CONFIG = {
     color: "#ffa116",
     bg: "rgba(255,161,22,0.1)",
     border: "rgba(255,161,22,0.25)",
-    icon: "ðŸ§©",
+    icon: "�?��",
     logo: "https://leetcode.com/static/images/LeetCode_logo_rvs.png",
     fallbackLogo: "LC",
     desc: "Interview-style programming challenges with weekly and biweekly contests.",
@@ -50,7 +50,7 @@ const PLATFORM_CONFIG = {
     color: "#3b88f7",
     bg: "rgba(59,136,247,0.1)",
     border: "rgba(59,136,247,0.25)",
-    icon: "ðŸŒ",
+    icon: "�??�",
     logo: null,
     fallbackLogo: "HE",
     desc: "Hackathons and coding challenges with prizes and hiring opportunities.",
@@ -60,7 +60,7 @@ const PLATFORM_CONFIG = {
     color: "#2ec866",
     bg: "rgba(46,200,102,0.1)",
     border: "rgba(46,200,102,0.25)",
-    icon: "ðŸ…",
+    icon: "�?�?",
     logo: null,
     fallbackLogo: "HR",
     desc: "Skills-based contests focusing on domains like AI, SQL, and algorithms.",
@@ -70,7 +70,7 @@ const PLATFORM_CONFIG = {
     color: "#2f8d46",
     bg: "rgba(47,141,70,0.1)",
     border: "rgba(47,141,70,0.25)",
-    icon: "ðŸ“–",
+    icon: "�???",
     logo: null,
     fallbackLogo: "GFG",
     desc: "Practice contests focused on placement preparation and DSA mastery.",
@@ -80,7 +80,7 @@ const PLATFORM_CONFIG = {
     color: "#818cf8",
     bg: "rgba(129,140,248,0.1)",
     border: "rgba(129,140,248,0.25)",
-    icon: "ðŸ†",
+    icon: "�?�?",
     logo: null,
     fallbackLogo: "??",
     desc: "Competitive programming contest with challenging problems for all skill levels.",
@@ -96,9 +96,9 @@ function getPlatformConfig(platform) {
   return PLATFORM_CONFIG[key] || PLATFORM_CONFIG.default;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    HELPERS
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 function formatDuration(seconds) {
   if (!seconds) return "N/A";
   const h = Math.floor(seconds / 3600);
@@ -140,9 +140,9 @@ function getTimeUntil(startTime) {
   return `Starts in ${mins}m`;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    PLATFORM LOGO / BADGE
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 function PlatformBadge({ platform, config }) {
   const [imgError, setImgError] = useState(false);
   return (
@@ -170,18 +170,18 @@ function PlatformBadge({ platform, config }) {
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    CONTEST CARD
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 function ContestCard({ contest }) {
   const cfg = getPlatformConfig(contest.platform);
   const status = getStatus(contest.startTime, contest.endTime);
   const timeUntil = status === "upcoming" ? getTimeUntil(contest.startTime) : null;
 
   const statusConfig = {
-    live:     { label: "â— Live Now",  color: "#34d399", bg: "rgba(52,211,153,0.1)", border: "rgba(52,211,153,0.3)" },
-    upcoming: { label: "â³ Upcoming", color: "#fbbf24", bg: "rgba(251,191,36,0.1)",  border: "rgba(251,191,36,0.25)" },
-    ended:    { label: "âœ“ Ended",    color: "rgba(255,255,255,0.3)", bg: "rgba(255,255,255,0.04)", border: "rgba(255,255,255,0.08)" },
+    live:     { label: "�?� Live Now",  color: "#34d399", bg: "rgba(52,211,153,0.1)", border: "rgba(52,211,153,0.3)" },
+    upcoming: { label: "⏳ Upcoming", color: "#fbbf24", bg: "rgba(251,191,36,0.1)",  border: "rgba(251,191,36,0.25)" },
+    ended:    { label: "�?? Ended",    color: "rgba(255,255,255,0.3)", bg: "rgba(255,255,255,0.04)", border: "rgba(255,255,255,0.08)" },
   }[status];
 
   return (
@@ -205,13 +205,13 @@ function ContestCard({ contest }) {
           transition: "transform 0.3s, border-color 0.3s, box-shadow 0.3s",
         }}
       >
-        {/* â”€â”€ Colored top bar â”€â”€ */}
+        {/* �??�?? Colored top bar �??�?? */}
         <div style={{
           height: "3px",
           background: `linear-gradient(90deg, ${cfg.color}, ${cfg.color}55)`,
         }} />
 
-        {/* â”€â”€ Card Header: Banner area â”€â”€ */}
+        {/* �??�?? Card Header: Banner area �??�?? */}
         <div style={{
           background: `linear-gradient(135deg, ${cfg.bg} 0%, rgba(5,5,12,0) 100%)`,
           padding: "1.4rem 1.4rem 1rem",
@@ -280,7 +280,7 @@ function ContestCard({ contest }) {
           </span>
         </div>
 
-        {/* â”€â”€ Description â”€â”€ */}
+        {/* �??�?? Description �??�?? */}
         <div style={{ padding: "1rem 1.4rem 0", flex: 1 }}>
           <p style={{
             fontFamily: "'Open Sans', sans-serif", fontSize: "0.82rem",
@@ -290,11 +290,11 @@ function ContestCard({ contest }) {
           </p>
         </div>
 
-        {/* â”€â”€ Details Grid â”€â”€ */}
+        {/* �??�?? Details Grid �??�?? */}
         <div style={{ padding: "1rem 1.4rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
           {/* Start Date */}
           <div style={detailBox}>
-            <span style={detailIcon}>ðŸ“…</span>
+            <span style={detailIcon}>�???</span>
             <div>
               <p style={detailLabel}>Start Date</p>
               <p style={detailValue}>{formatDate(contest.startTime)}</p>
@@ -302,7 +302,7 @@ function ContestCard({ contest }) {
           </div>
           {/* Start Time */}
           <div style={detailBox}>
-            <span style={detailIcon}>ðŸ•’</span>
+            <span style={detailIcon}>�???</span>
             <div>
               <p style={detailLabel}>Start Time</p>
               <p style={detailValue}>{formatTime(contest.startTime)}</p>
@@ -310,7 +310,7 @@ function ContestCard({ contest }) {
           </div>
           {/* End Time */}
           <div style={detailBox}>
-            <span style={detailIcon}>ðŸ</span>
+            <span style={detailIcon}>�?��</span>
             <div>
               <p style={detailLabel}>End Time</p>
               <p style={detailValue}>{formatTime(contest.endTime)}</p>
@@ -318,7 +318,7 @@ function ContestCard({ contest }) {
           </div>
           {/* Duration */}
           <div style={detailBox}>
-            <span style={detailIcon}>â±ï¸</span>
+            <span style={detailIcon}>⏱️</span>
             <div>
               <p style={detailLabel}>Duration</p>
               <p style={{ ...detailValue, color: cfg.color }}>{formatDuration(contest.duration)}</p>
@@ -326,7 +326,7 @@ function ContestCard({ contest }) {
           </div>
         </div>
 
-        {/* â”€â”€ Time Until / CTA â”€â”€ */}
+        {/* �??�?? Time Until / CTA �??�?? */}
         <div style={{
           padding: "0 1.4rem 1.4rem",
           display: "flex", alignItems: "center",
@@ -339,12 +339,12 @@ function ContestCard({ contest }) {
               fontFamily: "'Open Sans', sans-serif", fontSize: "0.75rem",
               color: "#fbbf24", fontWeight: 600,
             }}>
-              âš¡ {timeUntil}
+              �?� {timeUntil}
             </span>
           )}
           {status === "live" && (
             <span style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.75rem", color: "#34d399", fontWeight: 600 }}>
-              ðŸ”´ Contest is Live!
+              �??� Contest is Live!
             </span>
           )}
           {status === "ended" && (
@@ -372,7 +372,7 @@ function ContestCard({ contest }) {
             }}
             className="ac-cta"
           >
-            {status === "ended" ? "View Results" : "Register Now"} â†’
+            {status === "ended" ? "View Results" : "Register Now"} �??
           </div>
         </div>
       </div>
@@ -389,9 +389,9 @@ const detailIcon = { fontSize: "0.85rem", marginTop: "2px", flexShrink: 0 };
 const detailLabel = { fontFamily: "'Open Sans', sans-serif", fontSize: "0.65rem", color: "rgba(255,255,255,0.32)", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 2px" };
 const detailValue = { fontFamily: "'Open Sans', sans-serif", fontSize: "0.82rem", fontWeight: 600, color: "#ffffff", margin: 0 };
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    SKELETON CARD
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 function SkeletonCard() {
   return (
     <div style={{
@@ -414,9 +414,9 @@ function SkeletonCard() {
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    FILTER PILL
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 function FilterPill({ label, active, onClick, color }) {
   return (
     <button
@@ -436,9 +436,9 @@ function FilterPill({ label, active, onClick, color }) {
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    MAIN COMPONENT
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const AllContests = () => {
   const [contests, setContests] = useState([]);
   const [loading, setLoading]   = useState(true);
@@ -448,7 +448,7 @@ const AllContests = () => {
   const [filterStatus, setFilterStatus]     = useState("All");
   const navigate = useNavigate();
 
-  /* â”€â”€ Fetch (your original logic, untouched) â”€â”€ */
+  /* �??�?? Fetch (your original logic, untouched) �??�?? */
   useEffect(() => {
     const fetchContests = async () => {
       try {
@@ -470,7 +470,7 @@ const AllContests = () => {
     fetchContests();
   }, []);
 
-  /* â”€â”€ Derived data â”€â”€ */
+  /* �??�?? Derived data �??�?? */
   const platforms = useMemo(() => {
     const p = [...new Set(contests.map(c => c.platform).filter(Boolean))];
     return ["All", ...p];
@@ -513,16 +513,16 @@ const AllContests = () => {
 
       <div style={{ position: "relative", zIndex: 1, maxWidth: "1280px", margin: "0 auto", padding: "3rem 2rem 6rem" }}>
 
-        {/* â”€â”€ Back Button â”€â”€ */}
+        {/* �??�?? Back Button �??�?? */}
         <button
           onClick={() => navigate("/")}
           className="ac-back-btn"
           style={{ background:"none",border:"1px solid rgba(255,255,255,0.1)",color:"rgba(255,255,255,0.5)",fontFamily:"'Open Sans', sans-serif",fontSize:"0.85rem",padding:"7px 16px",borderRadius:"8px",cursor:"pointer",marginBottom:"2.5rem",transition:"all 0.2s",display:"inline-flex",alignItems:"center",gap:"6px" }}
         >
-          â† Back to Home
+          �?� Back to Home
         </button>
 
-        {/* â”€â”€ Page Header â”€â”€ */}
+        {/* �??�?? Page Header �??�?? */}
         <div style={{ textAlign:"center", marginBottom:"3rem" }}>
           {/* Live pulse badge */}
           {liveCount > 0 && (
@@ -536,7 +536,7 @@ const AllContests = () => {
             Coding Contests
           </h1>
           <p style={{ color:"rgba(255,255,255,0.42)",fontSize:"0.95rem",maxWidth:"520px",margin:"0 auto 1.5rem",lineHeight:1.7 }}>
-            Real-time contest listings from Codeforces, CodeChef, AtCoder and more â€” powered by Contest Hive.
+            Real-time contest listings from Codeforces, CodeChef, AtCoder and more �?? powered by Contest Hive.
           </p>
 
           {/* Quick stats */}
@@ -548,19 +548,19 @@ const AllContests = () => {
               { label:"Platforms",value: platforms.length - 1, color:"#38bdf8" },
             ].map((s,i) => (
               <div key={i} style={{ textAlign:"center",padding:"0.75rem 1.5rem",background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:"12px" }}>
-                <div style={{ fontFamily:"'Open Sans', sans-serif",fontWeight:800,fontSize:"1.5rem",color:s.color,lineHeight:1 }}>{loading ? "â€”" : s.value}</div>
+                <div style={{ fontFamily:"'Open Sans', sans-serif",fontWeight:800,fontSize:"1.5rem",color:s.color,lineHeight:1 }}>{loading ? "�??" : s.value}</div>
                 <div style={{ fontFamily:"'Open Sans', sans-serif",fontSize:"0.72rem",color:"rgba(255,255,255,0.38)",textTransform:"uppercase",letterSpacing:"0.1em",marginTop:"4px" }}>{s.label}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* â”€â”€ Search + Filters â”€â”€ */}
+        {/* �??�?? Search + Filters �??�?? */}
         <div style={{ display:"flex",flexWrap:"wrap",gap:"1rem",alignItems:"center",marginBottom:"2.5rem",padding:"1.25rem 1.5rem",background:"rgba(255,255,255,0.025)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:"16px" }}>
           {/* Search */}
           <input
             type="text"
-            placeholder="ðŸ”  Search contests or platformsâ€¦"
+            placeholder="�??�  Search contests or platforms�?�"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="ac-search"
@@ -590,7 +590,7 @@ const AllContests = () => {
           })}
         </div>
 
-        {/* â”€â”€ Loading â”€â”€ */}
+        {/* �??�?? Loading �??�?? */}
         {loading && (
           <div>
             <div style={{ display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(320px,1fr))",gap:"1.4rem",marginBottom:"2rem" }}>
@@ -598,15 +598,15 @@ const AllContests = () => {
             </div>
             <div style={{ display:"flex",flexDirection:"column",alignItems:"center",gap:"12px",paddingTop:"1rem" }}>
               <div style={{ width:"36px",height:"36px",border:"3px solid rgba(99,102,241,0.2)",borderTopColor:"#818cf8",borderRadius:"50%",animation:"acSpin 0.8s linear infinite" }} />
-              <p style={{ color:"rgba(255,255,255,0.38)",fontFamily:"'Open Sans', sans-serif",fontSize:"0.88rem" }}>Fetching live contests from Contest Hiveâ€¦</p>
+              <p style={{ color:"rgba(255,255,255,0.38)",fontFamily:"'Open Sans', sans-serif",fontSize:"0.88rem" }}>Fetching live contests from Contest Hive�?�</p>
             </div>
           </div>
         )}
 
-        {/* â”€â”€ Error â”€â”€ */}
+        {/* �??�?? Error �??�?? */}
         {!loading && error && (
           <div style={{ textAlign:"center",padding:"4rem 2rem",background:"rgba(248,113,113,0.05)",border:"1px solid rgba(248,113,113,0.2)",borderRadius:"20px" }}>
-            <div style={{ fontSize:"3rem",marginBottom:"1rem" }}>âš ï¸</div>
+            <div style={{ fontSize:"3rem",marginBottom:"1rem" }}>�?�️</div>
             <h3 style={{ fontFamily:"'Open Sans', sans-serif",fontWeight:700,fontSize:"1.2rem",color:"#f87171",marginBottom:"0.5rem" }}>Failed to Load Contests</h3>
             <p style={{ color:"rgba(255,255,255,0.4)",fontSize:"0.88rem",marginBottom:"1.5rem" }}>{error}</p>
             <button onClick={() => window.location.reload()} style={{ background:"rgba(248,113,113,0.15)",border:"1px solid rgba(248,113,113,0.3)",borderRadius:"10px",padding:"10px 24px",color:"#f87171",fontFamily:"'Open Sans', sans-serif",fontWeight:600,fontSize:"0.88rem",cursor:"pointer" }}>
@@ -615,10 +615,10 @@ const AllContests = () => {
           </div>
         )}
 
-        {/* â”€â”€ Empty â”€â”€ */}
+        {/* �??�?? Empty �??�?? */}
         {!loading && !error && filtered.length === 0 && (
           <div style={{ textAlign:"center",padding:"4rem 2rem" }}>
-            <div style={{ fontSize:"3rem",marginBottom:"1rem" }}>ðŸ“­</div>
+            <div style={{ fontSize:"3rem",marginBottom:"1rem" }}>�??�</div>
             <p style={{ color:"rgba(255,255,255,0.38)",fontSize:"0.95rem" }}>No contests match your search.</p>
             <button onClick={() => { setSearch(""); setFilterPlatform("All"); setFilterStatus("All"); }} style={{ marginTop:"1rem",background:"rgba(99,102,241,0.1)",border:"1px solid rgba(99,102,241,0.25)",borderRadius:"8px",padding:"8px 20px",color:"#818cf8",fontFamily:"'Open Sans', sans-serif",fontSize:"0.85rem",cursor:"pointer",fontWeight:600 }}>
               Clear Filters
@@ -626,7 +626,7 @@ const AllContests = () => {
           </div>
         )}
 
-        {/* â”€â”€ Contest Grid â”€â”€ */}
+        {/* �??�?? Contest Grid �??�?? */}
         {!loading && !error && filtered.length > 0 && (
           <>
             <p style={{ fontFamily:"'Open Sans', sans-serif",fontSize:"0.8rem",color:"rgba(255,255,255,0.3)",marginBottom:"1.25rem",letterSpacing:"0.04em" }}>
@@ -640,13 +640,13 @@ const AllContests = () => {
           </>
         )}
 
-        {/* â”€â”€ Powered by footer â”€â”€ */}
+        {/* �??�?? Powered by footer �??�?? */}
         {!loading && !error && (
           <div style={{ textAlign:"center",marginTop:"4rem",paddingTop:"2rem",borderTop:"1px solid rgba(255,255,255,0.06)" }}>
             <p style={{ fontFamily:"'Open Sans', sans-serif",fontSize:"0.8rem",color:"rgba(255,255,255,0.25)" }}>
               Contest data powered by{" "}
               <a href="https://contest-hive.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color:"#818cf8",textDecoration:"none",fontWeight:600 }}>
-                Contest Hive â†—
+                Contest Hive �??
               </a>
             </p>
           </div>

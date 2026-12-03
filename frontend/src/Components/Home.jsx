@@ -1,4 +1,4 @@
-﻿// src/Components/Home.jsx  (or wherever your Home component lives)
+// src/Components/Home.jsx  (or wherever your Home component lives)
 // Drop-in replacement for the existing Home/Homee component.
 // Works with your existing App.jsx, AuthProvider, and routing.
 
@@ -7,9 +7,9 @@ import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { useAuth } from "../context/AuthProvider";
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    ANIMATED BACKGROUND
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const Background = () => (
   <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden" }}>
     {/* SVG Grid */}
@@ -46,9 +46,9 @@ const Background = () => (
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    REUSABLE SECTION LABEL
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const SectionLabel = ({ text }) => (
   <div style={{
     display: "inline-flex", alignItems: "center", gap: "8px",
@@ -63,9 +63,9 @@ const SectionLabel = ({ text }) => (
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    FEATURE CARD (Features section)
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const FeatureCard = ({ icon, title, desc }) => (
   <div
     className="h-feat-card"
@@ -96,9 +96,9 @@ const FeatureCard = ({ icon, title, desc }) => (
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    STAT BLOCK
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const Stat = ({ value, label, icon }) => (
   <div style={{ textAlign: "center", padding: "0 1rem" }}>
     <div style={{ fontSize: "1.4rem", marginBottom: "0.4rem" }}>{icon}</div>
@@ -107,9 +107,9 @@ const Stat = ({ value, label, icon }) => (
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    PLATFORM CARD (Platform features section)
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const PlatformCard = ({ number, icon, title, points, accent }) => (
   <div
     className="h-plat-card"
@@ -141,7 +141,7 @@ const PlatformCard = ({ number, icon, title, points, accent }) => (
     <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
       {points.map((p, i) => (
         <li key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-          <span style={{ color: accent, fontSize: "0.75rem", marginTop: "4px", flexShrink: 0 }}>âœ¦</span>
+          <span style={{ color: accent, fontSize: "0.75rem", marginTop: "4px", flexShrink: 0 }}>�?�</span>
           <span style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.85rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.6 }}>{p}</span>
         </li>
       ))}
@@ -149,9 +149,9 @@ const PlatformCard = ({ number, icon, title, points, accent }) => (
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    TECHNOLOGY PILL
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const TechPill = ({ icon, name, color }) => (
   <div style={{
     display: "inline-flex", alignItems: "center", gap: "8px",
@@ -169,9 +169,9 @@ const TechPill = ({ icon, name, color }) => (
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    COURSE CARD (from useAuth courses)
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const CourseCard = ({ element, navigate }) => (
   <div
     className="h-course-card"
@@ -210,16 +210,16 @@ const CourseCard = ({ element, navigate }) => (
       </div>
       <div>
         <p style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.82rem", fontWeight: 600, color: "#fff", margin: 0 }}>{element.adminName || "Instructor"}</p>
-        <p style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.7rem", color: "#818cf8", margin: 0 }}>âœ¦ New Course</p>
+        <p style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.7rem", color: "#818cf8", margin: 0 }}>�?� New Course</p>
       </div>
-      <span style={{ marginLeft: "auto", fontSize: "0.85rem", color: "rgba(255,255,255,0.2)" }} className="h-course-arrow">â†’</span>
+      <span style={{ marginLeft: "auto", fontSize: "0.85rem", color: "rgba(255,255,255,0.2)" }} className="h-course-arrow">�??</span>
     </div>
   </div>
 );
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
    MAIN HOME COMPONENT
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+�?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */
 const Home = () => {
   const navigate = useNavigate();
   const { courses } = useAuth();
@@ -238,19 +238,19 @@ const Home = () => {
     return () => ctx.revert();
   }, []);
 
-  /* â”€â”€ Data â”€â”€ */
+  /* �??�?? Data �??�?? */
   const features = [
-    { icon: "ðŸ†", title: "Coding Contests", desc: "Time-bound challenges with automated code evaluation, real-time leaderboards, and multiple problem categories." },
-    { icon: "ðŸ“…", title: "Timetable Schedule", desc: "Create, modify, and view class schedules. Automated notifications for students and faculty about upcoming events." },
-    { icon: "ðŸ“Š", title: "Results Management", desc: "View grades, analyze performance trends, export and print results with rich performance insights." },
-    { icon: "ðŸŽ“", title: "Trending Courses", desc: "Explore top-enrolled courses with ratings, instructor details, and direct enrollment options." },
-    { icon: "ðŸ“‹", title: "All Courses", desc: "Comprehensive course catalog with categorized listings, instructor profiles, and enrollment deadlines." },
-    { icon: "ðŸ› ï¸", title: "Admin Dashboard", desc: "User management, contest monitoring, performance analytics, and content creation tools for admins." },
+    { icon: "�?�?", title: "Coding Contests", desc: "Time-bound challenges with automated code evaluation, real-time leaderboards, and multiple problem categories." },
+    { icon: "�???", title: "Timetable Schedule", desc: "Create, modify, and view class schedules. Automated notifications for students and faculty about upcoming events." },
+    { icon: "�???", title: "Results Management", desc: "View grades, analyze performance trends, export and print results with rich performance insights." },
+    { icon: "�???", title: "Trending Courses", desc: "Explore top-enrolled courses with ratings, instructor details, and direct enrollment options." },
+    { icon: "�???", title: "All Courses", desc: "Comprehensive course catalog with categorized listings, instructor profiles, and enrollment deadlines." },
+    { icon: "�??�️", title: "Admin Dashboard", desc: "User management, contest monitoring, performance analytics, and content creation tools for admins." },
   ];
 
   const platformCards = [
     {
-      number: "01", icon: "âš¡", title: "AllCoding Contest",
+      number: "01", icon: "�?�", title: "AllCoding Contest",
       accent: "#818cf8",
       points: [
         "Time-bound programming challenges",
@@ -261,7 +261,7 @@ const Home = () => {
       ],
     },
     {
-      number: "02", icon: "ðŸ“…", title: "Timetable & Schedule",
+      number: "02", icon: "�???", title: "Timetable & Schedule",
       accent: "#34d399",
       points: [
         "Create and modify timetables",
@@ -271,7 +271,7 @@ const Home = () => {
       ],
     },
     {
-      number: "03", icon: "ðŸ“ˆ", title: "Results Management",
+      number: "03", icon: "�???", title: "Results Management",
       accent: "#fbbf24",
       points: [
         "View student grades and performance",
@@ -281,7 +281,7 @@ const Home = () => {
       ],
     },
     {
-      number: "04", icon: "ðŸ›¡ï¸", title: "Admin & Creator Dashboard",
+      number: "04", icon: "�??�️", title: "Admin & Creator Dashboard",
       accent: "#f87171",
       points: [
         "User management for students & teachers",
@@ -291,7 +291,7 @@ const Home = () => {
       ],
     },
     {
-      number: "05", icon: "ðŸ’¬", title: "Contact & Support",
+      number: "05", icon: "�??�", title: "Contact & Support",
       accent: "#38bdf8",
       points: [
         "Contact form for queries & assistance",
@@ -300,26 +300,26 @@ const Home = () => {
       ],
     },
     {
-      number: "06", icon: "â„¹ï¸", title: "About NIELIT-InfoTrack",
+      number: "06", icon: "�?�️", title: "About NIELIT-InfoTrack",
       accent: "#a78bfa",
       points: [
         "Vision & mission of the platform",
         "Development team details",
         "History and objectives",
-        "NIELIT Delhi â€” premier tech institute",
+        "NIELIT Delhi �?? premier tech institute",
       ],
     },
   ];
 
   const techs = [
-    { icon: "âš›ï¸", name: "React.js",     color: "#38bdf8" },
-    { icon: "ðŸŸ¢", name: "Node.js",      color: "#34d399" },
-    { icon: "ðŸš‚", name: "Express.js",   color: "#818cf8" },
-    { icon: "ðŸƒ", name: "MongoDB",      color: "#34d399" },
-    { icon: "ðŸ”", name: "JWT Auth",     color: "#fbbf24" },
-    { icon: "ðŸŽ¨", name: "Tailwind CSS", color: "#38bdf8" },
-    { icon: "ðŸ“¡", name: "REST APIs",    color: "#a78bfa" },
-    { icon: "ðŸ", name: "Contest Hive", color: "#f87171" },
+    { icon: "�??️", name: "React.js",     color: "#38bdf8" },
+    { icon: "�??�", name: "Node.js",      color: "#34d399" },
+    { icon: "�???", name: "Express.js",   color: "#818cf8" },
+    { icon: "�?�?", name: "MongoDB",      color: "#34d399" },
+    { icon: "�??�", name: "JWT Auth",     color: "#fbbf24" },
+    { icon: "�??�", name: "Tailwind CSS", color: "#38bdf8" },
+    { icon: "�??�", name: "REST APIs",    color: "#a78bfa" },
+    { icon: "�?��", name: "Contest Hive", color: "#f87171" },
   ];
 
   return (
@@ -343,16 +343,16 @@ const Home = () => {
         }
       `}</style>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           HERO SECTION
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       <section style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", padding: "7rem 2rem 5rem", textAlign: "center" }}>
 
         {/* Badge */}
         <div className="h-anim" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(99,102,241,0.1)", border: "1px solid rgba(99,102,241,0.28)", borderRadius: "100px", padding: "6px 18px", marginBottom: "2rem" }}>
           <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#818cf8", display: "inline-block", animation: "hPulse 2s ease-in-out infinite" }} />
           <span style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.78rem", color: "#818cf8", letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 600 }}>
-            NIELIT Delhi Â· Academic Management Platform
+            NIELIT Delhi · Academic Management Platform
           </span>
         </div>
         <style>{`@keyframes hPulse{0%,100%{opacity:1}50%{opacity:0.4}}`}</style>
@@ -367,7 +367,7 @@ const Home = () => {
 
         {/* Description */}
         <p className="h-anim" style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "clamp(1rem, 2.5vw, 1.2rem)", color: "rgba(255,255,255,0.52)", lineHeight: 1.8, maxWidth: "640px", marginBottom: "3rem" }}>
-          A comprehensive learning and competition management platform â€” seamless course tracking, coding contests, timetable scheduling, and result management for students, educators, and administrators.
+          A comprehensive learning and competition management platform �?? seamless course tracking, coding contests, timetable scheduling, and result management for students, educators, and administrators.
         </p>
 
         {/* CTA Row */}
@@ -377,41 +377,41 @@ const Home = () => {
             className="h-cta-btn"
             style={{ background: "linear-gradient(135deg, #6366f1, #818cf8)", border: "none", borderRadius: "10px", padding: "14px 34px", color: "#fff", fontFamily: "'Open Sans', sans-serif", fontWeight: 700, fontSize: "1rem", cursor: "pointer", transition: "opacity 0.2s, transform 0.2s" }}
           >
-            Get Started Free â†’
+            Get Started Free �??
           </button>
           <button
             onClick={() => navigate("/contests")}
             className="h-outline-btn"
             style={{ background: "none", border: "1px solid rgba(255,255,255,0.14)", borderRadius: "10px", padding: "14px 34px", color: "rgba(255,255,255,0.75)", fontFamily: "'Open Sans', sans-serif", fontWeight: 500, fontSize: "1rem", cursor: "pointer", transition: "all 0.2s" }}
           >
-            ðŸ† Join Contests
+            �?�? Join Contests
           </button>
           <button
             onClick={() => navigate("/courses")}
             className="h-outline-btn"
             style={{ background: "none", border: "1px solid rgba(255,255,255,0.14)", borderRadius: "10px", padding: "14px 34px", color: "rgba(255,255,255,0.75)", fontFamily: "'Open Sans', sans-serif", fontWeight: 500, fontSize: "1rem", cursor: "pointer", transition: "all 0.2s" }}
           >
-            ðŸŽ“ Browse Courses
+            �??? Browse Courses
           </button>
         </div>
 
         {/* Stats Row */}
         <div className="h-anim h-stats-row" style={{ display: "flex", gap: "clamp(1.5rem,5vw,4rem)", flexWrap: "wrap", justifyContent: "center", padding: "2rem 3rem", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "20px" }}>
-          <Stat value="500+"  label="Students"  icon="ðŸ‘¥" />
+          <Stat value="500+"  label="Students"  icon="�??�" />
           <div style={{ width: "1px", background: "rgba(255,255,255,0.07)", alignSelf: "stretch" }} />
-          <Stat value="50+"   label="Contests"  icon="ðŸ†" />
+          <Stat value="50+"   label="Contests"  icon="�?�?" />
           <div style={{ width: "1px", background: "rgba(255,255,255,0.07)", alignSelf: "stretch" }} />
-          <Stat value="120+"  label="Courses"   icon="ðŸ“š" />
+          <Stat value="120+"  label="Courses"   icon="�???" />
           <div style={{ width: "1px", background: "rgba(255,255,255,0.07)", alignSelf: "stretch" }} />
-          <Stat value="30+"   label="Events"    icon="ðŸš€" />
+          <Stat value="30+"   label="Events"    icon="�???" />
           <div style={{ width: "1px", background: "rgba(255,255,255,0.07)", alignSelf: "stretch" }} />
-          <Stat value="98%"   label="Uptime"    icon="âš¡" />
+          <Stat value="98%"   label="Uptime"    icon="�?�" />
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           TRENDING COURSES (Live data from useAuth)
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       {courses && courses.length > 0 && (
         <section style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto", padding: "5rem 2rem" }}>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "2.5rem", flexWrap: "wrap", gap: "1rem" }}>
@@ -422,7 +422,7 @@ const Home = () => {
               </h2>
             </div>
             <button onClick={() => navigate("/courses")} className="h-view-btn" style={{ background: "none", border: "1px solid rgba(129,140,248,0.28)", borderRadius: "10px", padding: "10px 22px", color: "#818cf8", fontFamily: "'Open Sans', sans-serif", fontWeight: 600, fontSize: "0.85rem", cursor: "pointer", transition: "all 0.2s" }}>
-              View All Courses â†’
+              View All Courses �??
             </button>
           </div>
 
@@ -434,9 +434,9 @@ const Home = () => {
         </section>
       )}
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           PLATFORM FEATURES SECTION
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       <section style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto", padding: "5rem 2rem" }}>
         <div style={{ textAlign: "center", marginBottom: "4rem" }}>
           <SectionLabel text="Everything Included" />
@@ -453,9 +453,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           PLATFORM CARDS (Detailed)
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       <section style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto", padding: "5rem 2rem" }}>
         <div style={{ textAlign: "center", marginBottom: "4rem" }}>
           <SectionLabel text="Platform Deep-Dive" />
@@ -469,9 +469,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           CONTEST HIVE HIGHLIGHT
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       <section style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto", padding: "2rem 2rem 5rem" }}>
         <div style={{ background: "linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(167,139,250,0.08) 100%)", border: "1px solid rgba(99,102,241,0.22)", borderRadius: "24px", padding: "clamp(2rem,5vw,4rem)", display: "flex", flexWrap: "wrap", gap: "2.5rem", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ flex: "1 1 300px" }}>
@@ -481,7 +481,7 @@ const Home = () => {
               <span style={{ background: "linear-gradient(135deg,#818cf8,#a78bfa)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Contest Hive</span>
             </h2>
             <p style={{ color: "rgba(255,255,255,0.48)", fontSize: "0.92rem", lineHeight: 1.8, marginBottom: "1.75rem", maxWidth: "420px" }}>
-              Our AllCoding Contest module is powered by Contest Hive â€” a real-time competitive programming platform where participants solve algorithmic and logical problems within a given time frame.
+              Our AllCoding Contest module is powered by Contest Hive �?? a real-time competitive programming platform where participants solve algorithmic and logical problems within a given time frame.
             </p>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               <button
@@ -489,7 +489,7 @@ const Home = () => {
                 className="h-cta-btn"
                 style={{ background: "linear-gradient(135deg,#6366f1,#818cf8)", border: "none", borderRadius: "10px", padding: "12px 28px", color: "#fff", fontFamily: "'Open Sans', sans-serif", fontWeight: 700, fontSize: "0.9rem", cursor: "pointer", transition: "opacity 0.2s, transform 0.2s" }}
               >
-                View Contests â†’
+                View Contests �??
               </button>
               <a
                 href="https://contest-hive.vercel.app"
@@ -498,7 +498,7 @@ const Home = () => {
                 className="h-outline-btn"
                 style={{ background: "none", border: "1px solid rgba(255,255,255,0.14)", borderRadius: "10px", padding: "12px 28px", color: "rgba(255,255,255,0.7)", fontFamily: "'Open Sans', sans-serif", fontWeight: 500, fontSize: "0.9rem", cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px", transition: "all 0.2s" }}
               >
-                â†— Contest Hive
+                �?? Contest Hive
               </a>
             </div>
           </div>
@@ -506,10 +506,10 @@ const Home = () => {
           {/* Contest mini stats */}
           <div style={{ flex: "0 1 260px", display: "flex", flexDirection: "column", gap: "1rem" }}>
             {[
-              { label: "Active Contests",    value: "12",    icon: "âš¡", color: "#818cf8" },
-              { label: "Problems Available", value: "240+",  icon: "ðŸ’¡", color: "#34d399" },
-              { label: "Participants",        value: "500+",  icon: "ðŸ‘¥", color: "#fbbf24" },
-              { label: "Avg Rating",          value: "4.9 â˜…", icon: "ðŸ†", color: "#f87171" },
+              { label: "Active Contests",    value: "12",    icon: "�?�", color: "#818cf8" },
+              { label: "Problems Available", value: "240+",  icon: "�??�", color: "#34d399" },
+              { label: "Participants",        value: "500+",  icon: "�??�", color: "#fbbf24" },
+              { label: "Avg Rating",          value: "4.9 �??", icon: "�?�?", color: "#f87171" },
             ].map((item, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "14px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "12px", padding: "1rem 1.25rem" }}>
                 <div style={{ width: "38px", height: "38px", borderRadius: "10px", background: `${item.color}18`, border: `1px solid ${item.color}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem", flexShrink: 0 }}>{item.icon}</div>
@@ -523,9 +523,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           TECH STACK
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       <section style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto", padding: "3rem 2rem 5rem" }}>
         <div style={{ textAlign: "center", marginBottom: "3rem" }}>
           <SectionLabel text="Technology Stack" />
@@ -539,9 +539,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+      {/* �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?�
           BOTTOM CTA
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+      �?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?��?� */}
       <section style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto 6rem", padding: "0 2rem" }}>
         <div style={{ background: "linear-gradient(135deg, rgba(99,102,241,0.14) 0%, rgba(167,139,250,0.08) 100%)", border: "1px solid rgba(99,102,241,0.2)", borderRadius: "24px", padding: "clamp(2.5rem,5vw,4.5rem) 2rem", textAlign: "center" }}>
 
@@ -575,7 +575,7 @@ const Home = () => {
 
           {/* Trust row */}
           <div style={{ display: "flex", gap: "2rem", justifyContent: "center", flexWrap: "wrap", marginTop: "2.5rem" }}>
-            {["ðŸ” JWT Secured", "ðŸ“¡ REST API", "ðŸƒ MongoDB", "âš¡ Real-time"].map((item, i) => (
+            {["�??� JWT Secured", "�??� REST API", "�?�? MongoDB", "�?� Real-time"].map((item, i) => (
               <span key={i} style={{ fontFamily: "'Open Sans', sans-serif", fontSize: "0.78rem", color: "rgba(255,255,255,0.3)", letterSpacing: "0.06em" }}>{item}</span>
             ))}
           </div>

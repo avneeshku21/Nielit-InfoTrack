@@ -1,4 +1,4 @@
-﻿// src/Home/Hero.jsx
+// src/Home/Hero.jsx
 import React from "react";
 import { useAuth } from "../context/AuthProvider";
 import { Link } from "react-router-dom";
@@ -67,7 +67,7 @@ function CourseCard({ element }) {
         </div>
 
         {/* Arrow icon */}
-        <div style={s.cardArrow} className="hero-card-arrow">â†’</div>
+        <div style={s.cardArrow} className="hero-card-arrow">→</div>
       </div>
     </Link>
   );
@@ -114,7 +114,7 @@ function Hero() {
       {/* View All CTA */}
       <div style={{ textAlign: "center", marginTop: "3rem" }}>
         <Link to="/courses" style={s.viewAllBtn} className="hero-view-all">
-          View All Courses â†’
+          View All Courses →
         </Link>
       </div>
     </section>

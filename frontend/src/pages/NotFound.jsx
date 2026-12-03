@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 
 function NotFound() {
@@ -67,7 +67,7 @@ function NotFound() {
           transition: "opacity 0.2s",
         }}
       >
-        â† Back to Home
+        ← Back to Home
       </Link>
     </div>
   );

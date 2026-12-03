@@ -1,4 +1,4 @@
-﻿// src/pages/Register.jsx
+// src/pages/Register.jsx
 import axios from "axios";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -193,7 +193,7 @@ function Register() {
                   />
                 ) : (
                   <div style={styles.photoPlaceholder}>
-                    <span style={{ fontSize: "1.4rem" }}>ðŸ‘¤</span>
+                    <span style={{ fontSize: "1.4rem" }}>�??�</span>
                   </div>
                 )}
               </div>
@@ -232,7 +232,7 @@ function Register() {
   );
 }
 
-/* â”€â”€ Styles â”€â”€ */
+/* �??�?? Styles �??�?? */
 const styles = {
   page: {
     minHeight: "100vh",

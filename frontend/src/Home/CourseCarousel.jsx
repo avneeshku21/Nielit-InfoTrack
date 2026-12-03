@@ -1,4 +1,4 @@
-﻿// src/Home/CourseCarousel.jsx
+// src/Home/CourseCarousel.jsx
 // Shared carousel card + styles used by TechCourse & Trending
 import React from "react";
 import { Link } from "react-router-dom";
@@ -12,7 +12,7 @@ export const responsive = {
   mobile:            { breakpoint: { max: 600,  min: 0    }, items: 1 },
 };
 
-/* â”€â”€ Skeleton Card â”€â”€ */
+/* �??�?? Skeleton Card �??�?? */
 export function CarouselSkeletonCard() {
   return (
     <div style={cs.skeletonWrap}>
@@ -28,7 +28,7 @@ export function CarouselSkeletonCard() {
   );
 }
 
-/* â”€â”€ Course Card â”€â”€ */
+/* �??�?? Course Card �??�?? */
 export function CarouselCourseCard({ element }) {
   return (
     <Link to={`/courses/${element._id}`} style={cs.cardLink} className="cc-card">
@@ -64,14 +64,14 @@ export function CarouselCourseCard({ element }) {
             />
           </div>
           <p style={cs.authorName}>{element.adminName || "Instructor"}</p>
-          <span style={cs.arrowIcon} className="cc-arrow">â†’</span>
+          <span style={cs.arrowIcon} className="cc-arrow">�??</span>
         </div>
       </div>
     </Link>
   );
 }
 
-/* â”€â”€ Carousel Wrapper â”€â”€ */
+/* �??�?? Carousel Wrapper �??�?? */
 export function CourseCarouselBlock({ courses, loading, title, accent }) {
   return (
     <div style={cs.block}>
@@ -89,7 +89,7 @@ export function CourseCarouselBlock({ courses, loading, title, accent }) {
           </p>
         </div>
         <Link to="/courses" style={cs.seeAllBtn} className="cc-see-all">
-          See all â†’
+          See all �??
         </Link>
       </div>
 
@@ -114,7 +114,7 @@ export function CourseCarouselBlock({ courses, loading, title, accent }) {
         </Carousel>
       ) : (
         <div style={cs.empty}>
-          <span style={{ fontSize: "2rem" }}>ðŸ“­</span>
+          <span style={{ fontSize: "2rem" }}>�??�</span>
           <p style={{ color: "rgba(255,255,255,0.4)", marginTop: "0.5rem", fontSize: "0.9rem" }}>
             No courses available yet.
           </p>
@@ -124,9 +124,9 @@ export function CourseCarouselBlock({ courses, loading, title, accent }) {
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* �??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??
    Styles
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�??�?? */
 const cs = {
   block: {
     padding: "3rem 2rem",
