@@ -59,6 +59,7 @@ app.use(async (req, res, next) => {
 const ALLOWED_ORIGINS = [
   process.env.FRONTEND_URL,          // production Vercel URL
   "https://nielit-info-track.vercel.app",
+  "https://srv-cujpaurv2p9s738528i0.onrender.com",
   "http://localhost:5173",
   "http://localhost:4173",
   "http://localhost:3000",
