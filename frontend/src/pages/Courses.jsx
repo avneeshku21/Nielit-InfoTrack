@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../config/api.js";
 
 function Courses() {
   const [courses, setCourses] = useState([]);
@@ -10,18 +11,14 @@ function Courses() {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const { data } = await axios.get("http://localhost:4001/api/courses/allcourses", {
-          withCredentials: true,
-        });
+        const { data } = await axios.get(`${API_URL}/api/courses/allcourses`);
         setCourses(data);
       } catch (error) {
-        console.error("Error fetching courses:", error);
         setError("Failed to load courses. Please try again.");
       } finally {
         setLoading(false);
       }
     };
-
     fetchCourses();
   }, []);
 
@@ -42,7 +39,7 @@ function Courses() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
           {courses.map((course) => (
             <Link
-              to={`/course/${course._id}`}
+              to={`/courses/${course._id}`}
               key={course._id}
               className="relative bg-white shadow-lg rounded-lg overflow-hidden transform hover:scale-105 transition-all duration-300"
             >

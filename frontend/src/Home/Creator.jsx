@@ -1,5 +1,6 @@
 import axios from "axios"; 
 import React, { useEffect, useState } from "react";
+import { API_URL } from "../config/api.js";
 
 function Creator() {
   const [admin, setAdmin] = useState([]);
@@ -8,10 +9,8 @@ function Creator() {
     const fetchAdmins = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4001/api/users/admins",
-          {
-            withCredentials: true,
-          }
+          `${API_URL}/api/users/admins`,
+          { withCredentials: true }
         );
         setAdmin(data); // Corrected here
       } catch (error) {
@@ -23,7 +22,7 @@ function Creator() {
 
   return (
     <div className="container mx-auto p-4">
-      <h1 className="text-2xl font-semibold mb-6">Faculty Memebers</h1>
+      <h1 className="text-2xl font-semibold mb-6">Faculty Members</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 my-5">
         {admin.length > 0 ? (
           admin.slice(0, 6).map((element) => (

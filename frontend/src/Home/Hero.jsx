@@ -1,9 +1,9 @@
-// src/Home/Hero.jsx
+﻿// src/Home/Hero.jsx
 import React from "react";
 import { useAuth } from "../context/AuthProvider";
 import { Link } from "react-router-dom";
 
-/* ── Skeleton Card ── */
+/* â”€â”€ Skeleton Card â”€â”€ */
 function SkeletonCard() {
   return (
     <div style={s.skeletonCard}>
@@ -19,7 +19,7 @@ function SkeletonCard() {
   );
 }
 
-/* ── Course Card ── */
+/* â”€â”€ Course Card â”€â”€ */
 function CourseCard({ element }) {
   return (
     <Link
@@ -63,20 +63,19 @@ function CourseCard({ element }) {
         </div>
         <div>
           <p style={s.authorName}>{element.adminName || "Instructor"}</p>
-          <span style={s.newBadge}>✦ New</span>
+          <span style={s.newBadge}>âœ¦ New</span>
         </div>
 
         {/* Arrow icon */}
-        <div style={s.cardArrow} className="hero-card-arrow">→</div>
+        <div style={s.cardArrow} className="hero-card-arrow">â†’</div>
       </div>
     </Link>
   );
 }
 
-/* ── Main Hero Component ── */
+/* â”€â”€ Main Hero Component â”€â”€ */
 function Hero() {
   const { courses } = useAuth();
-  console.log(courses);
 
   return (
     <section style={s.section}>
@@ -115,22 +114,22 @@ function Hero() {
       {/* View All CTA */}
       <div style={{ textAlign: "center", marginTop: "3rem" }}>
         <Link to="/courses" style={s.viewAllBtn} className="hero-view-all">
-          View All Courses →
+          View All Courses â†’
         </Link>
       </div>
     </section>
   );
 }
 
-/* ─────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Styles
-───────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const s = {
   section: {
     padding: "5rem 2rem",
     maxWidth: "1200px",
     margin: "0 auto",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
   },
 
   /* Section Header */
@@ -154,7 +153,7 @@ const s = {
     marginBottom: "1.1rem",
   },
   sectionTitle: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 800,
     fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
     letterSpacing: "-0.03em",
@@ -241,7 +240,7 @@ const s = {
     bottom: "12px",
     left: "14px",
     right: "14px",
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 700,
     fontSize: "1rem",
     color: "#ffffff",
@@ -301,7 +300,7 @@ const s = {
     borderRadius: "10px",
     padding: "11px 32px",
     color: "#818cf8",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 600,
     fontSize: "0.9rem",
     textDecoration: "none",
@@ -337,7 +336,7 @@ const s = {
 };
 
 const globalCSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+  
   * { box-sizing: border-box; }
 
   @keyframes sk-pulse {

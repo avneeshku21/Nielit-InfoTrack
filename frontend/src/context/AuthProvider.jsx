@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { createContext, useEffect, useState, useContext } from 'react';
-import Cookies from "js-cookie";
+import { API_URL } from '../config/api.js';
 
 export const AuthContext = createContext();
 
@@ -13,29 +13,24 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
-                const token = Cookies.get("token");
-                if (token) {
-                    const { data } = await axios.get("http://localhost:4001/api/users/myProfile", {
-                        withCredentials: true,
-                        headers: { 'Content-Type': 'application/json' }
-                    });
-                    setProfile(data);
-                    setIsAuthenticated(true);
-                }
+                const { data } = await axios.get(`${API_URL}/api/users/myProfile`, {
+                    withCredentials: true,
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                setProfile(data);
+                setIsAuthenticated(true);
             } catch (error) {
-                console.error("Error fetching profile:", error.response?.data?.message || error.message);
                 setIsAuthenticated(false);
+                setProfile(null);
             }
         };
 
         const fetchCourses = async () => {
             try {
-                const { data } = await axios.get("http://localhost:4001/api/courses/allcourses", {
-                    withCredentials: true,
-                });
+                const { data } = await axios.get(`${API_URL}/api/courses/allcourses`);
                 setCourses(data);
             } catch (error) {
-                console.error("Error fetching courses:", error.response?.data?.message || error.message);
+                setCourses([]);
             }
         };
 
@@ -49,7 +44,7 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     return (
-        <AuthContext.Provider value={{ courses, profile, isAuthenticated, loading, setProfile, setIsAuthenticated }}>
+        <AuthContext.Provider value={{ courses, profile, isAuthenticated, loading, setProfile, setIsAuthenticated, setCourses }}>
             {children}
         </AuthContext.Provider>
     );

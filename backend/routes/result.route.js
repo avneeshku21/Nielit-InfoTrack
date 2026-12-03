@@ -1,10 +1,10 @@
 import express from "express";
 import Result from "../models/Result.js";
+import { isAuthenticated, isAdmin } from "../middleware/authUser.js";
 
 const router = express.Router();
 
-// GET results by course and batch
-router.get("/", async (req, res) => {
+router.get("/", isAuthenticated, async (req, res) => {
   try {
     const { course, batch } = req.query;
     if (!course || !batch) {
@@ -18,29 +18,24 @@ router.get("/", async (req, res) => {
   }
 });
 
-// POST new results (single object or array)
-router.post("/", async (req, res) => {
+router.post("/", isAuthenticated, isAdmin("Admin"), async (req, res) => {
   try {
-    // Normalize input to always be an array
     const results = Array.isArray(req.body) ? req.body : [req.body];
-
-    // Validate each result
     for (const result of results) {
       const { id, name, course, batch, grade } = result;
       if (!id || !name || !course || !batch || grade === undefined) {
         return res.status(400).json({ error: "All fields (id, name, course, batch, grade) are required for each result" });
       }
+      if (typeof grade !== "number" || grade < 0 || grade > 100) {
+        return res.status(400).json({ error: `Grade must be a number between 0 and 100` });
+      }
     }
-
-    // Check for duplicate IDs
     const ids = results.map((r) => r.id);
     const existingResults = await Result.find({ id: { $in: ids } });
     if (existingResults.length > 0) {
       const duplicateIds = existingResults.map((r) => r.id);
       return res.status(400).json({ error: `Duplicate IDs found: ${duplicateIds.join(", ")}` });
     }
-
-    // Insert all results
     const savedResults = await Result.insertMany(results);
     res.status(201).json(savedResults);
   } catch (error) {

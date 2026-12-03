@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useAuth } from "../context/AuthProvider";
+import { API_URL } from "../config/api.js";
 
 const CourseSchedule = () => {
   const [schedules, setSchedules] = useState([]);
@@ -8,41 +10,35 @@ const CourseSchedule = () => {
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
   const [description, setDescription] = useState("");
+  const { profile, courses: allCourses } = useAuth();
+  const isAdmin = profile?.role === "Admin";
 
-  // API Base URL
-  const API_BASE_URL = "http://localhost:40001/api";
+  const courseOptions = allCourses && allCourses.length > 0
+    ? allCourses.map((c) => ({ id: c._id, name: c.title }))
+    : [];
 
-  // Manually Defined Course Options
-  const courseOptions = [
-    { id: "o_level", name: "O Level" },
-    { id: "a_level", name: "A Level" },
-    { id: "dgr_batch", name: "DGR Batch" },
-  ];
-
-  // Fetch schedules for selected course
   useEffect(() => {
     if (selectedCourse) {
       axios
-        .get(`${API_BASE_URL}/courseSchedule/course/${selectedCourse}`)
-        .then((res) => setSchedules(res.data))
-        .catch((err) => console.error("Error fetching schedule:", err));
+        .get(`${API_URL}/api/courseSchedule/course/${selectedCourse}`, { withCredentials: true })
+        .then((res) => setSchedules(Array.isArray(res.data) ? res.data : []))
+        .catch(() => setSchedules([]));
     }
   }, [selectedCourse]);
 
-  // Handle Schedule Creation
   const handleCreateSchedule = async (e) => {
     e.preventDefault();
     try {
       const res = await axios.post(
-        `${API_BASE_URL}/courseSchedule/create`,
+        `${API_URL}/api/courseSchedule/create`,
         { courseId: selectedCourse, date, startTime, endTime, description },
-        { headers: { "Content-Type": "application/json" } }
+        { withCredentials: true, headers: { "Content-Type": "application/json" } }
       );
       alert("Schedule Created Successfully!");
-      setSchedules([...schedules, res.data.schedule]);
+      setSchedules((prev) => [...prev, res.data.schedule]);
+      setDate(""); setStartTime(""); setEndTime(""); setDescription("");
     } catch (error) {
-      console.error("Error creating schedule:", error);
-      alert("Failed to create schedule.");
+      alert(error.response?.data?.message || "Failed to create schedule.");
     }
   };
 
@@ -67,7 +63,8 @@ const CourseSchedule = () => {
         </select>
       </div>
 
-      {/* Add Schedule Form */}
+      {/* Add Schedule Form — Admin only */}
+      {isAdmin && (
       <form onSubmit={handleCreateSchedule} className="bg-white p-4 shadow rounded-lg mb-6">
         <div className="grid grid-cols-2 gap-4">
           <div>
@@ -112,6 +109,7 @@ const CourseSchedule = () => {
           Add Schedule
         </button>
       </form>
+      )}
 
       {/* Schedule List */}
       <h3 className="text-xl font-semibold mb-2">Scheduled Classes</h3>

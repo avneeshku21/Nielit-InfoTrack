@@ -1,4 +1,4 @@
-// src/Home/CourseCarousel.jsx
+﻿// src/Home/CourseCarousel.jsx
 // Shared carousel card + styles used by TechCourse & Trending
 import React from "react";
 import { Link } from "react-router-dom";
@@ -12,7 +12,7 @@ export const responsive = {
   mobile:            { breakpoint: { max: 600,  min: 0    }, items: 1 },
 };
 
-/* ── Skeleton Card ── */
+/* â”€â”€ Skeleton Card â”€â”€ */
 export function CarouselSkeletonCard() {
   return (
     <div style={cs.skeletonWrap}>
@@ -28,7 +28,7 @@ export function CarouselSkeletonCard() {
   );
 }
 
-/* ── Course Card ── */
+/* â”€â”€ Course Card â”€â”€ */
 export function CarouselCourseCard({ element }) {
   return (
     <Link to={`/courses/${element._id}`} style={cs.cardLink} className="cc-card">
@@ -64,14 +64,14 @@ export function CarouselCourseCard({ element }) {
             />
           </div>
           <p style={cs.authorName}>{element.adminName || "Instructor"}</p>
-          <span style={cs.arrowIcon} className="cc-arrow">→</span>
+          <span style={cs.arrowIcon} className="cc-arrow">â†’</span>
         </div>
       </div>
     </Link>
   );
 }
 
-/* ── Carousel Wrapper ── */
+/* â”€â”€ Carousel Wrapper â”€â”€ */
 export function CourseCarouselBlock({ courses, loading, title, accent }) {
   return (
     <div style={cs.block}>
@@ -89,7 +89,7 @@ export function CourseCarouselBlock({ courses, loading, title, accent }) {
           </p>
         </div>
         <Link to="/courses" style={cs.seeAllBtn} className="cc-see-all">
-          See all →
+          See all â†’
         </Link>
       </div>
 
@@ -114,7 +114,7 @@ export function CourseCarouselBlock({ courses, loading, title, accent }) {
         </Carousel>
       ) : (
         <div style={cs.empty}>
-          <span style={{ fontSize: "2rem" }}>📭</span>
+          <span style={{ fontSize: "2rem" }}>ðŸ“­</span>
           <p style={{ color: "rgba(255,255,255,0.4)", marginTop: "0.5rem", fontSize: "0.9rem" }}>
             No courses available yet.
           </p>
@@ -124,15 +124,15 @@ export function CourseCarouselBlock({ courses, loading, title, accent }) {
   );
 }
 
-/* ─────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Styles
-───────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const cs = {
   block: {
     padding: "3rem 2rem",
     maxWidth: "1200px",
     margin: "0 auto",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
   },
 
   header: {
@@ -149,7 +149,7 @@ const cs = {
     flexShrink: 0,
   },
   sectionTitle: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 800,
     fontSize: "clamp(1.4rem, 3vw, 1.9rem)",
     letterSpacing: "-0.02em",
@@ -237,7 +237,7 @@ const cs = {
     flex: 1,
   },
   title: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 700,
     fontSize: "0.9rem",
     color: "#ffffff",
@@ -329,7 +329,7 @@ const cs = {
 };
 
 const carouselCSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+  
   * { box-sizing: border-box; }
 
   @keyframes cc-pulse {

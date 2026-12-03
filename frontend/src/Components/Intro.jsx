@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+﻿import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
 const letters = "INFONEXT".split("");
@@ -98,7 +98,7 @@ const Intro = ({ onComplete }) => {
             ref={(el) => (lettersRef.current[i] = el)}
             style={{
               fontSize: "clamp(3rem, 10vw, 7rem)",
-              fontFamily: "'Syne', sans-serif",
+              fontFamily: "'Open Sans', sans-serif",
               fontWeight: 800,
               color: i < 4 ? "#ffffff" : "#818cf8",
               letterSpacing: "-0.02em",
@@ -116,7 +116,7 @@ const Intro = ({ onComplete }) => {
         style={{
           marginTop: "1.5rem",
           color: "rgba(255,255,255,0.45)",
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: "'Open Sans', sans-serif",
           fontSize: "clamp(0.9rem, 2vw, 1.1rem)",
           letterSpacing: "0.25em",
           textTransform: "uppercase",
@@ -127,7 +127,7 @@ const Intro = ({ onComplete }) => {
 
       {/* Google Fonts import via link tag workaround */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
+        
       `}</style>
     </div>
   );

@@ -1,38 +1,19 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { API_URL } from "../config/api.js";
 
 function Creators() {
   const [creators, setCreators] = useState([]);
-  console.log(creators);
+
   useEffect(() => {
     const fetchCreators = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:4001/api/users/admins",
-          {
-            withCredentials: true,
-          }
-        );
-        setCreators(data.admins);
+        const { data } = await axios.get(`${API_URL}/api/users/admins`, {
+          withCredentials: true,
+        });
+        setCreators(Array.isArray(data) ? data : []);
       } catch (error) {
-        console.log(error);
-      }
-    };
-    fetchCreators();
-  }, []);
-  useEffect(() => {
-    const fetchCreators = async () => {
-      try {
-        const response = await axios.get(
-          "http://localhost:4001/api/users/admins",
-          {
-            withCredentials: true,
-          }
-        );
-        console.log(response.data); // Check full response
-        setCreators(response.data.admins);
-      } catch (error) {
-        console.log("Error fetching creators:", error);
+        setCreators([]);
       }
     };
     fetchCreators();

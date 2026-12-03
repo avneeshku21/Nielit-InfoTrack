@@ -1,14 +1,8 @@
 import React, { useState, useEffect } from "react";
 import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from "recharts";
+import { API_URL } from "../config/api.js";
 
 const Results = () => {
   const courses = [
@@ -29,10 +23,8 @@ const Results = () => {
       setError(null);
       try {
         const response = await fetch(
-          `http://localhost:4001/api/results?course=${selectedCourse.name}&batch=${selectedCourse.batch}`,
-          {
-            credentials: "include", // If you're using cookies for authentication
-          }
+          `${API_URL}/api/results?course=${selectedCourse.name}&batch=${selectedCourse.batch}`,
+          { credentials: "include" }
         );
         
         if (!response.ok) {

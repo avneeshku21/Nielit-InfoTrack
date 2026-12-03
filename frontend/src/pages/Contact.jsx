@@ -14,7 +14,7 @@ function Contact() {
 
   const onSubmit = async (data) => {
     const userInfo = {
-      access_key: "7ab3caaa-d933-4aa8-98ad-28ab7e67d916",
+      access_key: import.meta.env.VITE_WEB3FORMS_KEY || "",
       name: data.username,
       email: data.email,
       message: data.message,

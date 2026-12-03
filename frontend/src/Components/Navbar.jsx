@@ -1,4 +1,4 @@
-// src/Components/Navbar.jsx
+﻿// src/Components/Navbar.jsx
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AiOutlineMenu } from "react-icons/ai";
@@ -6,6 +6,7 @@ import { IoCloseSharp } from "react-icons/io5";
 import { useAuth } from "../context/AuthProvider";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { API_URL } from "../config/api.js";
 
 function Navbar() {
   const [show, setShow] = useState(false);
@@ -13,46 +14,26 @@ function Navbar() {
   const { profile, isAuthenticated, setIsAuthenticated, setProfile } = useAuth();
   const navigateTo = useNavigate();
 
-  // Scroll detection for frosted glass effect
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Fetch user profile on mount (your original logic)
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const { data } = await axios.get(
-          "http://localhost:4001/api/users/myProfile",
-          { withCredentials: true }
-        );
-        setProfile(data);
-      } catch (error) {
-        console.error("Error fetching profile:", error);
-      }
-    };
-    if (isAuthenticated) fetchProfile();
-  }, [isAuthenticated, setProfile]);
-
   const isAdmin = profile?.role === "Admin";
 
-  // Logout handler (your original logic)
   const handleLogout = async (e) => {
     e.preventDefault();
     try {
       const { data } = await axios.get(
-        "http://localhost:4001/api/users/logout",
+        `${API_URL}/api/users/logout`,
         { withCredentials: true }
       );
-      localStorage.removeItem("jwt");
       toast.success(data.message);
       setIsAuthenticated(false);
       setProfile(null);
       navigateTo("/login");
     } catch (error) {
-      console.log(error);
       toast.error("Failed to logout");
     }
   };
@@ -65,7 +46,7 @@ function Navbar() {
     { to: "/contact", label: "Contact" },
     { to: "/contests", label: "Contests" },
     { to: "/results", label: "Results" },
-    ...(isAdmin ? [{ to: "/create-schedule", label: "Schedule" }] : []),
+    ...(isAdmin ? [{ to: "/schedule", label: "Schedule" }] : []),
   ];
 
   // Profile/login links (your original logic)
@@ -91,7 +72,7 @@ function Navbar() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+        
         .infonext-nav-link:hover { color: #fff !important; }
         .infonext-mobile-link:hover { color: #818cf8 !important; }
         @media (max-width: 900px) {
@@ -104,7 +85,7 @@ function Navbar() {
         }
       `}</style>
 
-      {/* ── Fixed Navbar ── */}
+      {/* â”€â”€ Fixed Navbar â”€â”€ */}
       <nav style={{
         position: "fixed",
         top: 0, left: 0, right: 0,
@@ -118,7 +99,7 @@ function Navbar() {
         backdropFilter: "blur(20px)",
         borderBottom: "1px solid rgba(255,255,255,0.06)",
         transition: "background 0.4s ease",
-        fontFamily: "'DM Sans', sans-serif",
+        fontFamily: "'Open Sans', sans-serif",
       }}>
 
         {/* Logo */}
@@ -128,11 +109,11 @@ function Navbar() {
             background: "linear-gradient(135deg, #6366f1, #818cf8)",
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
-            <span style={{ color: "#fff", fontWeight: 800, fontSize: "13px", fontFamily: "'Syne', sans-serif" }}>
+            <span style={{ color: "#fff", fontWeight: 800, fontSize: "13px", fontFamily: "'Open Sans', sans-serif" }}>
               IN
             </span>
           </div>
-          <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "1.25rem", color: "#ffffff", letterSpacing: "-0.02em" }}>
+          <span style={{ fontFamily: "'Open Sans', sans-serif", fontWeight: 800, fontSize: "1.25rem", color: "#ffffff", letterSpacing: "-0.02em" }}>
             INFO<span style={{ color: "#818cf8" }}>NEXT</span>
           </span>
         </Link>
@@ -197,7 +178,7 @@ function Navbar() {
         </button>
       </nav>
 
-      {/* ── Mobile Full-Screen Menu ── */}
+      {/* â”€â”€ Mobile Full-Screen Menu â”€â”€ */}
       {show && (
         <div style={{
           position: "fixed",
@@ -210,7 +191,7 @@ function Navbar() {
           alignItems: "center",
           justifyContent: "center",
           gap: "1.6rem",
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: "'Open Sans', sans-serif",
         }}>
           {navLinks.map((link) => (
             <Link
@@ -267,7 +248,7 @@ function Navbar() {
   );
 }
 
-/* ── Shared button styles ── */
+/* â”€â”€ Shared button styles â”€â”€ */
 const s = {
   btnPrimary: {
     background: "linear-gradient(135deg, #6366f1, #818cf8)",
@@ -277,7 +258,7 @@ const s = {
     padding: "8px 18px",
     borderRadius: "8px",
     textDecoration: "none",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     display: "inline-block",
     transition: "opacity 0.2s",
   },
@@ -290,7 +271,7 @@ const s = {
     padding: "8px 18px",
     borderRadius: "8px",
     textDecoration: "none",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     display: "inline-block",
   },
   btnDanger: {
@@ -302,7 +283,7 @@ const s = {
     padding: "8px 16px",
     borderRadius: "8px",
     cursor: "pointer",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     transition: "opacity 0.2s",
   },
 };

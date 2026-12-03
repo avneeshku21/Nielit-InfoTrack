@@ -48,7 +48,7 @@ const Footer = () => {
       <div className="bg-gray-800 py-4 flex justify-center">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between w-full max-w-5xl text-sm text-center">
           <div className="text-xl font-semibold">
-            Nielit<span className="text-blue-500 font-bold">Track</span>
+            INFO<span className="text-blue-500 font-bold">NEXT</span>
           </div>
           <p className="text-gray-400">&copy; 2025 NIELIT Delhi. All rights reserved.</p>
           <div className="mt-2 md:mt-0 flex space-x-4">

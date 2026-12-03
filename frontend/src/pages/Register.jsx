@@ -1,7 +1,10 @@
-// src/pages/Register.jsx
+﻿// src/pages/Register.jsx
 import axios from "axios";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { API_URL } from "../config/api.js";
 
 function Register() {
   // Your original state (untouched)
@@ -9,10 +12,10 @@ function Register() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
   const [education, setEducation] = useState("");
   const [photo, setPhoto] = useState(null);
   const [photoPreview, setPhotoPreview] = useState("");
+  const navigate = useNavigate();
 
   // Your original photo handler (untouched)
   const changedPhotoHandler = (e) => {
@@ -27,45 +30,38 @@ function Register() {
     }
   };
 
-  // Your original register handler (untouched)
   const handleRegister = async (e) => {
     e.preventDefault();
+    if (!name || !email || !phone || !password || !education || !photo) {
+      toast.error("All fields including photo are required.");
+      return;
+    }
     const formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);
     formData.append("phone", phone);
     formData.append("password", password);
-    formData.append("role", role);
     formData.append("education", education);
     formData.append("photo", photo);
-    formData.append("photoPreview", photoPreview);
 
     try {
-      const { data } = await axios.post(
-        "http://localhost:4001/api/users/register",
+      await axios.post(
+        `${API_URL}/api/users/register`,
         formData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );
-      console.log(data);
-      alert("User Registered Successfully");
-      setName("");
-      setEmail("");
-      setPhone("");
-      setPassword("");
-      setRole("");
-      setEducation("");
-      setPhoto(null);
-      setPhotoPreview("");
+      toast.success("Account created successfully! Please log in.");
+      setName(""); setEmail(""); setPhone(""); setPassword(""); setEducation(""); setPhoto(null); setPhotoPreview("");
+      setTimeout(() => navigate("/login"), 2000);
     } catch (error) {
-      console.error("Error registering user:", error);
-      alert("Registration failed. Please try again.");
+      toast.error(error.response?.data?.message || "Registration failed. Please try again.");
     }
   };
 
   return (
     <div style={styles.page}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+        
         * { box-sizing: border-box; }
         .reg-input::placeholder { color: rgba(255,255,255,0.28); }
         .reg-input:focus { border-color: rgba(129,140,248,0.55) !important; outline: none; }
@@ -79,7 +75,7 @@ function Register() {
           border-radius: 6px;
           padding: 6px 14px;
           cursor: pointer;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Open Sans', sans-serif;
           font-size: 0.82rem;
           margin-right: 10px;
           transition: background 0.2s;
@@ -111,21 +107,6 @@ function Register() {
         <p style={styles.subheading}>Join INFONEXT at NIELIT Delhi</p>
 
         <form onSubmit={handleRegister} style={{ width: "100%" }}>
-
-          {/* Role */}
-          <div style={styles.fieldWrap}>
-            <label style={styles.label}>Role</label>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="reg-select"
-              style={styles.input}
-            >
-              <option value="">Select Role</option>
-              <option value="User">User</option>
-              <option value="Admin">Admin</option>
-            </select>
-          </div>
 
           {/* Name */}
           <div style={styles.fieldWrap}>
@@ -212,7 +193,7 @@ function Register() {
                   />
                 ) : (
                   <div style={styles.photoPlaceholder}>
-                    <span style={{ fontSize: "1.4rem" }}>👤</span>
+                    <span style={{ fontSize: "1.4rem" }}>ðŸ‘¤</span>
                   </div>
                 )}
               </div>
@@ -246,11 +227,12 @@ function Register() {
           </button>
         </form>
       </div>
+      <ToastContainer position="top-right" autoClose={3000} theme="dark" />
     </div>
   );
 }
 
-/* ── Styles ── */
+/* â”€â”€ Styles â”€â”€ */
 const styles = {
   page: {
     minHeight: "100vh",
@@ -259,7 +241,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     padding: "2rem",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     position: "relative",
     overflow: "hidden",
   },
@@ -302,17 +284,17 @@ const styles = {
     color: "#fff",
     fontWeight: 800,
     fontSize: "13px",
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
   },
   logoText: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 800,
     fontSize: "1.4rem",
     color: "#ffffff",
     letterSpacing: "-0.02em",
   },
   heading: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 700,
     fontSize: "1.55rem",
     color: "#ffffff",
@@ -345,7 +327,7 @@ const styles = {
     borderRadius: "10px",
     padding: "11px 14px",
     color: "#ffffff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontSize: "0.95rem",
     outline: "none",
     transition: "border-color 0.2s",
@@ -402,7 +384,7 @@ const styles = {
     borderRadius: "10px",
     padding: "13px",
     color: "#ffffff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 600,
     fontSize: "1rem",
     cursor: "pointer",

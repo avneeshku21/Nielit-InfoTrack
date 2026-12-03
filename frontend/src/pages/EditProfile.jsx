@@ -1,28 +1,28 @@
-// src/pages/EditProfile.jsx
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthProvider";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../config/api.js";
 
-/* ─────────────────────────────────────────────
-   Field config — label, icon, type, placeholder
-───────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Field config â€” label, icon, type, placeholder
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const FIELDS = [
   {
     section: "Personal Info",
-    icon: "👤",
+    icon: "ðŸ‘¤",
     fields: [
-      { key: "name",      label: "Full Name",    type: "text",   placeholder: "Your full name",        icon: "✦" },
-      { key: "email",     label: "Email",        type: "email",  placeholder: "your@email.com",        icon: "✦" },
-      { key: "phone",     label: "Phone",        type: "text",   placeholder: "+91 99999 99999",       icon: "✦" },
-      { key: "address",   label: "Address",      type: "text",   placeholder: "City, State, Country",  icon: "✦" },
+      { key: "name",      label: "Full Name",    type: "text",   placeholder: "Your full name",        icon: "âœ¦" },
+      { key: "email",     label: "Email",        type: "email",  placeholder: "your@email.com",        icon: "âœ¦" },
+      { key: "phone",     label: "Phone",        type: "text",   placeholder: "+91 99999 99999",       icon: "âœ¦" },
+      { key: "address",   label: "Address",      type: "text",   placeholder: "City, State, Country",  icon: "âœ¦" },
     ],
   },
   {
     section: "Academic Info",
-    icon: "🎓",
+    icon: "ðŸŽ“",
     fields: [
-      { key: "education",          label: "Education",           type: "text", placeholder: "BCA / MCA / B.Tech …" },
+      { key: "education",          label: "Education",           type: "text", placeholder: "BCA / MCA / B.Tech â€¦" },
       { key: "college",            label: "College / Institute", type: "text", placeholder: "NIELIT Delhi" },
       { key: "currentCourse",      label: "Current Course",      type: "text", placeholder: "Full Stack Development" },
       { key: "cgpa",               label: "CGPA / Percentage",   type: "text", placeholder: "8.5 / 85%" },
@@ -31,7 +31,7 @@ const FIELDS = [
   },
   {
     section: "Social Links",
-    icon: "🔗",
+    icon: "ðŸ”—",
     fields: [
       { key: "linkedin",  label: "LinkedIn",  type: "url", placeholder: "https://linkedin.com/in/yourname" },
       { key: "github",    label: "GitHub",    type: "url", placeholder: "https://github.com/yourname" },
@@ -40,9 +40,9 @@ const FIELDS = [
   },
 ];
 
-/* ─────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Single Field Component
-───────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function Field({ label, fieldKey, type, placeholder, value, onChange }) {
   const [focused, setFocused] = useState(false);
 
@@ -67,9 +67,9 @@ function Field({ label, fieldKey, type, placeholder, value, onChange }) {
   );
 }
 
-/* ─────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Section Card
-───────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function SectionCard({ section, icon, fields, formData, onChange }) {
   return (
     <div style={s.card}>
@@ -100,9 +100,9 @@ function SectionCard({ section, icon, fields, formData, onChange }) {
   );
 }
 
-/* ─────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Main EditProfile Component
-───────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function EditProfile() {
   const { profile } = useAuth();
   const navigate = useNavigate();
@@ -167,9 +167,9 @@ function EditProfile() {
       };
 
       const response = await axios.put(
-        `http://localhost:4001/api/users/update-profile/${userId}`,
+        `${API_URL}/api/users/myProfile`,
         updatedData,
-        { headers: { Authorization: `Bearer ${profile?.token}` } }
+        { withCredentials: true, headers: { "Content-Type": "application/json" } }
       );
 
       alert(response.data?.message || "Profile updated successfully!");
@@ -186,15 +186,15 @@ function EditProfile() {
     <div style={s.page}>
       <style>{globalCSS}</style>
 
-      {/* ── Background ── */}
+      {/* â”€â”€ Background â”€â”€ */}
       <div style={s.bgGlow1} />
       <div style={s.bgGlow2} />
       <div style={s.bgGrid} />
 
-      {/* ── Page Content ── */}
+      {/* â”€â”€ Page Content â”€â”€ */}
       <div style={s.wrapper}>
 
-        {/* ── Page Header ── */}
+        {/* â”€â”€ Page Header â”€â”€ */}
         <div style={s.pageHeader}>
           {/* Back button */}
           <button
@@ -202,7 +202,7 @@ function EditProfile() {
             style={s.backBtn}
             className="ep-back-btn"
           >
-            ← Back
+            â† Back
           </button>
 
           {/* Title block */}
@@ -234,7 +234,7 @@ function EditProfile() {
           </div>
         </div>
 
-        {/* ── Form ── */}
+        {/* â”€â”€ Form â”€â”€ */}
         <form onSubmit={handleSubmit}>
           {/* Section Cards */}
           {FIELDS.map((section) => (
@@ -246,7 +246,7 @@ function EditProfile() {
             />
           ))}
 
-          {/* ── Submit Row ── */}
+          {/* â”€â”€ Submit Row â”€â”€ */}
           <div style={s.submitRow}>
             <button
               type="button"
@@ -270,7 +270,7 @@ function EditProfile() {
               {loading ? (
                 <span style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}>
                   <span style={s.spinner} />
-                  Saving…
+                  Savingâ€¦
                 </span>
               ) : (
                 "Save Changes"
@@ -283,15 +283,15 @@ function EditProfile() {
   );
 }
 
-/* ─────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Styles
-───────────────────────────────────────────── */
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const s = {
   page: {
     minHeight: "100vh",
     background: "#05050c",
     color: "#fff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     padding: "3rem 1.5rem 5rem",
     position: "relative",
     overflowX: "hidden",
@@ -348,7 +348,7 @@ const s = {
     background: "none",
     border: "1px solid rgba(255,255,255,0.1)",
     color: "rgba(255,255,255,0.5)",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontSize: "0.85rem",
     padding: "7px 16px",
     borderRadius: "8px",
@@ -378,7 +378,7 @@ const s = {
     overflow: "hidden",
   },
   avatarInitial: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 800,
     fontSize: "1.8rem",
     background: "linear-gradient(135deg, #6366f1, #818cf8)",
@@ -386,7 +386,7 @@ const s = {
     WebkitTextFillColor: "transparent",
   },
   pageTitle: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 800,
     fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
     letterSpacing: "-0.03em",
@@ -436,7 +436,7 @@ const s = {
     flexShrink: 0,
   },
   cardTitle: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 700,
     fontSize: "1rem",
     color: "#ffffff",
@@ -471,7 +471,7 @@ const s = {
     borderRadius: "10px",
     padding: "11px 14px",
     color: "#ffffff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontSize: "0.93rem",
     outline: "none",
     transition: "border-color 0.2s, box-shadow 0.2s",
@@ -492,7 +492,7 @@ const s = {
     borderRadius: "10px",
     padding: "12px 28px",
     color: "rgba(255,255,255,0.6)",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 500,
     fontSize: "0.95rem",
     cursor: "pointer",
@@ -504,7 +504,7 @@ const s = {
     borderRadius: "10px",
     padding: "12px 36px",
     color: "#ffffff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 700,
     fontSize: "0.95rem",
     cursor: "pointer",
@@ -523,7 +523,7 @@ const s = {
 };
 
 const globalCSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+  
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   input::placeholder { color: rgba(255,255,255,0.22) !important; }

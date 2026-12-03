@@ -1,10 +1,11 @@
-// src/pages/Login.jsx
+﻿// src/pages/Login.jsx
 import axios from "axios";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { API_URL } from "../config/api.js";
 
 function Login() {
   const { setIsAuthenticated, setProfile } = useAuth();
@@ -24,7 +25,7 @@ function Login() {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:4001/api/users/login",
+        `${API_URL}/api/users/login`,
         { email, password, role },
         {
           withCredentials: true,
@@ -32,7 +33,6 @@ function Login() {
         }
       );
 
-      localStorage.setItem("jwt", data.token);
       setProfile(data.user);
       setIsAuthenticated(true);
       toast.success("Logged in successfully!", { autoClose: 3000 });
@@ -54,7 +54,7 @@ function Login() {
   return (
     <div style={styles.page}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+        
         * { box-sizing: border-box; }
         .login-input::placeholder { color: rgba(255,255,255,0.28); }
         .login-input:focus { border-color: rgba(129,140,248,0.55) !important; outline: none; }
@@ -153,7 +153,7 @@ function Login() {
   );
 }
 
-/* ── Styles ── */
+/* â”€â”€ Styles â”€â”€ */
 const styles = {
   page: {
     minHeight: "100vh",
@@ -162,7 +162,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     padding: "2rem",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     position: "relative",
     overflow: "hidden",
   },
@@ -203,17 +203,17 @@ const styles = {
     color: "#fff",
     fontWeight: 800,
     fontSize: "13px",
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
   },
   logoText: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 800,
     fontSize: "1.4rem",
     color: "#ffffff",
     letterSpacing: "-0.02em",
   },
   heading: {
-    fontFamily: "'Syne', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 700,
     fontSize: "1.55rem",
     color: "#ffffff",
@@ -246,7 +246,7 @@ const styles = {
     borderRadius: "10px",
     padding: "11px 14px",
     color: "#ffffff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontSize: "0.95rem",
     outline: "none",
     transition: "border-color 0.2s",
@@ -270,7 +270,7 @@ const styles = {
     borderRadius: "10px",
     padding: "13px",
     color: "#ffffff",
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Open Sans', sans-serif",
     fontWeight: 600,
     fontSize: "1rem",
     cursor: "pointer",

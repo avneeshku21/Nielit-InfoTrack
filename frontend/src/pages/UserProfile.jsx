@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthProvider";
+import { API_URL } from "../config/api.js";
 
 function UserProfile() {
   const { profile, setProfile } = useAuth();
@@ -53,7 +54,7 @@ function UserProfile() {
     if (photo) data.append("photo", photo);
 
     try {
-      const response = await fetch("http://localhost:4001/api/users/myProfile", {
+      const response = await fetch(`${API_URL}/api/users/myProfile`, {
         method: "PUT",
         credentials: "include", // For JWT cookie
         body: data,
