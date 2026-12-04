@@ -3,7 +3,7 @@ import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 import CommandPalette from './CommandPalette';
 
-export default function DashboardLayout({ activeSection, setActiveSection, children }) {
+export default function DashboardLayout({ activeSection, setActiveSection, viewMode, setViewMode, children }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(() => {
@@ -36,6 +36,7 @@ export default function DashboardLayout({ activeSection, setActiveSection, child
         setIsMobileOpen={setIsMobileOpen}
         collapsed={collapsed}
         setCollapsed={setCollapsed}
+        viewMode={viewMode}
       />
 
       {/* Desktop layout */}
@@ -47,6 +48,8 @@ export default function DashboardLayout({ activeSection, setActiveSection, child
           activeSection={activeSection}
           onCommandPaletteOpen={() => setCommandPaletteOpen(true)}
           onMobileMenuOpen={() => setIsMobileOpen(true)}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
         />
         <main className="p-6 min-h-[calc(100vh-64px)]">
           {children}
@@ -59,6 +62,8 @@ export default function DashboardLayout({ activeSection, setActiveSection, child
           activeSection={activeSection}
           onCommandPaletteOpen={() => setCommandPaletteOpen(true)}
           onMobileMenuOpen={() => setIsMobileOpen(true)}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
         />
         <main className="p-4 min-h-[calc(100vh-64px)]">
           {children}

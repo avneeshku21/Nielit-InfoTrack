@@ -1,19 +1,20 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import {
   LayoutDashboard, BookOpen, PlusCircle, User, LogOut,
-  ChevronLeft, ChevronRight, Moon, Sun, ExternalLink, Bell, Menu
+  ChevronLeft, ChevronRight, Moon, Sun, ExternalLink,
+  Trophy, Calendar, BarChart2,
 } from 'lucide-react';
 import { useAuth } from "../../context/AuthProvider";
 import { useTheme } from "../../context/ThemeContext";
 import { API_URL } from "../../config/api.js";
 import axios from 'axios';
 
-const NAV_GROUPS = [
+const ADMIN_NAV_GROUPS = [
   {
     label: 'MAIN',
     items: [
-      { icon: LayoutDashboard, label: 'Dashboard', section: 'Dashboard' },
-      { icon: BookOpen, label: 'My Courses', section: 'MyCourses' },
+      { icon: LayoutDashboard, label: 'Dashboard',     section: 'Dashboard'    },
+      { icon: BookOpen,        label: 'My Courses',    section: 'MyCourses'    },
     ],
   },
   {
@@ -30,11 +31,42 @@ const NAV_GROUPS = [
   },
 ];
 
-function SidebarContent({ isExpanded, collapsed, setCollapsed, activeSection, setActiveSection, setIsMobileOpen, showToggle }) {
+const STUDENT_NAV_GROUPS = [
+  {
+    label: 'MAIN',
+    items: [
+      { icon: LayoutDashboard, label: 'Dashboard', section: 'StudentHome'    },
+      { icon: BookOpen,        label: 'Courses',   section: 'StudentCourses' },
+    ],
+  },
+  {
+    label: 'ACADEMICS',
+    items: [
+      { icon: BarChart2, label: 'Results',  section: 'StudentResults'  },
+      { icon: Calendar,  label: 'Schedule', section: 'StudentSchedule' },
+    ],
+  },
+  {
+    label: 'EXPLORE',
+    items: [
+      { icon: Trophy, label: 'Contests', section: 'StudentContests' },
+    ],
+  },
+  {
+    label: 'ACCOUNT',
+    items: [
+      { icon: User, label: 'My Profile', section: 'MyProfile' },
+    ],
+  },
+];
+
+function SidebarContent({ isExpanded, collapsed, setCollapsed, activeSection, setActiveSection, setIsMobileOpen, showToggle, viewMode }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef(null);
   const { profile, setIsAuthenticated, setProfile } = useAuth();
   const { theme, toggleTheme } = useTheme();
+
+  const navGroups = viewMode === 'student' ? STUDENT_NAV_GROUPS : ADMIN_NAV_GROUPS;
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -86,9 +118,18 @@ function SidebarContent({ isExpanded, collapsed, setCollapsed, activeSection, se
         )}
       </div>
 
+      {/* Student view indicator band */}
+      {viewMode === 'student' && isExpanded && (
+        <div className="mx-3 mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
+          <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide">
+            Student Preview
+          </span>
+        </div>
+      )}
+
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto py-3">
-        {NAV_GROUPS.map((group) => (
+        {navGroups.map((group) => (
           <div key={group.label} className="mb-3">
             {isExpanded && (
               <p className="px-4 mb-1 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
@@ -108,7 +149,9 @@ function SidebarContent({ isExpanded, collapsed, setCollapsed, activeSection, se
                       !isExpanded ? 'justify-center' : ''
                     } ${
                       isActive
-                        ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-400'
+                        ? viewMode === 'student'
+                          ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400'
+                          : 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-400'
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -202,7 +245,7 @@ function SidebarContent({ isExpanded, collapsed, setCollapsed, activeSection, se
   );
 }
 
-export default function Sidebar({ activeSection, setActiveSection, isMobileOpen, setIsMobileOpen, collapsed, setCollapsed }) {
+export default function Sidebar({ activeSection, setActiveSection, isMobileOpen, setIsMobileOpen, collapsed, setCollapsed, viewMode }) {
   return (
     <>
       {/* Desktop sidebar */}
@@ -215,6 +258,7 @@ export default function Sidebar({ activeSection, setActiveSection, isMobileOpen,
           setActiveSection={setActiveSection}
           setIsMobileOpen={setIsMobileOpen}
           showToggle={true}
+          viewMode={viewMode}
         />
       </aside>
 
@@ -234,6 +278,7 @@ export default function Sidebar({ activeSection, setActiveSection, isMobileOpen,
               setActiveSection={setActiveSection}
               setIsMobileOpen={setIsMobileOpen}
               showToggle={false}
+              viewMode={viewMode}
             />
           </aside>
         </div>
@@ -241,5 +286,4 @@ export default function Sidebar({ activeSection, setActiveSection, isMobileOpen,
     </>
   );
 }
-
 

@@ -1,18 +1,24 @@
 ﻿import React from 'react';
-import { Menu, Bell, Sun, Moon, Search } from 'lucide-react';
+import { Menu, Bell, Sun, Moon, Search, ShieldCheck, GraduationCap } from 'lucide-react';
 import { useAuth } from "../../context/AuthProvider";
 import { useTheme } from "../../context/ThemeContext";
 
 const SECTION_LABELS = {
-  dashboard: 'Dashboard',
-  mycourses: 'My Courses',
-  createcourse: 'Create Course',
-  myprofile: 'My Profile',
+  Dashboard:        'Dashboard',
+  MyCourses:        'My Courses',
+  CreateCourse:     'Create Course',
+  MyProfile:        'My Profile',
+  StudentHome:      'Student Dashboard',
+  StudentCourses:   'Browse Courses',
+  StudentResults:   'Results',
+  StudentContests:  'Coding Contests',
+  StudentSchedule:  'Class Schedule',
 };
 
-export default function TopBar({ activeSection, onCommandPaletteOpen, onMobileMenuOpen }) {
+export default function TopBar({ activeSection, onCommandPaletteOpen, onMobileMenuOpen, viewMode, setViewMode }) {
   const { profile } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const isAdmin = profile?.role === "Admin";
 
   const avatarUrl =
     profile?.photo?.url ||
@@ -20,6 +26,7 @@ export default function TopBar({ activeSection, onCommandPaletteOpen, onMobileMe
 
   return (
     <header className="sticky top-0 z-30 h-16 flex items-center gap-3 px-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+
       {/* Mobile hamburger */}
       <button
         onClick={onMobileMenuOpen}
@@ -38,7 +45,37 @@ export default function TopBar({ activeSection, onCommandPaletteOpen, onMobileMe
         </span>
       </div>
 
-      {/* Search bar - desktop */}
+      {/* ── View Mode Switcher — Admin only ── */}
+      {isAdmin && setViewMode && (
+        <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-full p-0.5 ml-1 flex-shrink-0">
+          <button
+            onClick={() => setViewMode("admin")}
+            title="Switch to Admin Dashboard"
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 ${
+              viewMode === "admin"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            }`}
+          >
+            <ShieldCheck size={12} />
+            <span className="hidden sm:inline">Admin</span>
+          </button>
+          <button
+            onClick={() => setViewMode("student")}
+            title="Preview Student Dashboard"
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 ${
+              viewMode === "student"
+                ? "bg-emerald-500 text-white shadow-sm"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            }`}
+          >
+            <GraduationCap size={12} />
+            <span className="hidden sm:inline">Student</span>
+          </button>
+        </div>
+      )}
+
+      {/* Search bar — desktop */}
       <div className="hidden sm:flex flex-1 justify-center max-w-md mx-auto">
         <button
           onClick={onCommandPaletteOpen}
