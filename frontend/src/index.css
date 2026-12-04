@@ -9,10 +9,12 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  html, body {
     font-family: "Open Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Prevents the stray white bar at the bottom of dark-background pages */
+    background-color: #05050c;
   }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { @apply bg-slate-100 dark:bg-slate-800; }

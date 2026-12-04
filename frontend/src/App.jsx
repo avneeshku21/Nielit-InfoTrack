@@ -60,6 +60,7 @@ function AppContent({ introDone }) {
         transition: introDone ? "opacity 0.6s ease" : "none",
         pointerEvents: introDone ? "auto" : "none",
         minHeight: "100vh",
+        background: "#05050c",
       }}
     >
       {!hideNavbarFooter && <Navbar />}
