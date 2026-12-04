@@ -360,6 +360,8 @@ The admin dashboard (`/dashboard`) includes:
 - Never commit your `.env` file — it is gitignored
 - Use `.env.example` as a template for collaborators
 - JWT cookies are `httpOnly` — not accessible via JavaScript
+-JWT cookies are `httpOnly` — not accessible via JavaScript
+
 - Admin role cannot be self-assigned via the registration form
 - All file uploads are validated for type (JPG/PNG/WebP) and size (10 MB max)
 
